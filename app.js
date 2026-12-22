@@ -1,5 +1,6 @@
 // Import Express to create the backend server
 const express = require("express");
+const Listing = require("./models/listing.js"); // Import the Listing model
 
 // Create an Express application
 const app = express();
@@ -19,7 +20,19 @@ async function main() {
     console.error("Error connecting to MongoDB:", error);
   }
 }
-
+main();
+app.get("/listing", async (req, res) => {
+  let sampleListing = new Listing({
+    title: "My new villa",
+    description: "A beautiful villa with a sea view",
+    price: 500000,
+    location: "California",
+    country: "USA",
+  });
+  await sampleListing.save();
+  console.log("Sample listing saved to the database");
+  res.send("Sample listing saved to the database");
+});
 // Handle GET requests on the home route ("/")
 app.get("/", (req, res) => {
   // Send a message as a response to the user
