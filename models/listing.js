@@ -30,15 +30,15 @@ const ListingSchema = new mongoose.Schema({
 
   // Image URL of the listing
   image: {
-    type: String,
-    default:
-      "https://tse3.mm.bing.net/th/id/OIP.Vp8Hb9y4pyAI-cX0FkQ-agAAAA?r=0&pid=Api&h=220&P=0", // Default image URL
-
-    // Set a default image URL if the input is empty
-    set: (v) =>
-      v === ""
-        ? "https://tse3.mm.bing.net/th/id/OIP.Vp8Hb9y4pyAI-cX0FkQ-agAAAA?r=0&pid=Api&h=220&P=0"
-        : v,
+    filename: {
+      type: String,
+      default: "listingimage",
+    },
+    url: {
+      type: String,
+      default:
+        "https://tse3.mm.bing.net/th/id/OIP.Vp8Hb9y4pyAI-cX0FkQ-agAAAA?r=0&pid=Api&h=220&P=0",
+    },
   },
 
   // Price of the listing
