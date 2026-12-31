@@ -1,0 +1,81 @@
+// Import Express to create the backend server
+const express = require("express");
+
+// Import the Listing model to interact with the database
+const Listing = require("./models/listing.js");
+
+// Import path to manage folder and file paths
+const path = require("path");
+
+// Import Mongoose to connect with MongoDB
+const mongoose = require("mongoose");
+
+// Create an Express application
+const app = express();
+
+// Define the port number for the server
+const port = 3000;
+
+// MongoDB database connection URL
+const MONGODB_URI = "mongodb://127.0.0.1:27017/staynest";
+
+// Connect to the MongoDB database
+async function main() {
+  await mongoose.connect(MONGODB_URI);
+  console.log("Connected to MongoDB");
+}
+
+// Handle database connection errors
+main().catch((error) => console.error(error));
+
+// Set EJS as the template engine
+app.set("view engine", "ejs");
+
+// Set the path of the views folder
+app.set("views", path.join(__dirname, "views"));
+
+// Parse form data from incoming requests
+app.use(express.urlencoded({ extended: true }));
+
+// Index route - Fetch and display all listings
+app.get("/listings", async (req, res) => {
+  // Fetch all listings from the database
+  const listings = await Listing.find({});
+
+  // Render the index page and pass all listings
+  res.render("listings/index.ejs", { listings });
+});
+
+app.get("/listings/new", (req, res) => {
+  // Render the form to create a new listing
+  res.render("listings/new.ejs");
+});
+
+// Show route - Display details of a single listing
+app.get("/listings/:id", async (req, res) => {
+  // Extract the listing ID from the URL
+  const { id } = req.params;
+
+  app.post("/listings", async (req, res) => {
+    // Create a new listing using the data from the request body
+    // let { title, description, image, price, country, location } = req.body;
+    let listing = req.body;
+    console.log(listing);
+  });
+
+  // Find a single listing using its ID
+  const listing = await Listing.findById(id);
+
+  // Render the show page and pass the listing details
+  res.render("listings/show.ejs", { listing });
+});
+
+// Home route - Handle GET requests on the home page
+app.get("/", (req, res) => {
+  res.send("Welcome to StayNest");
+});
+
+// Start the server on the specified port
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+});

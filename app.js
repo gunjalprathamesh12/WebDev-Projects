@@ -26,7 +26,7 @@ async function main() {
 }
 
 // Handle database connection errors
-main().catch(error => console.error(error));
+main().catch((error) => console.error(error));
 
 // Set EJS as the template engine
 app.set("view engine", "ejs");
@@ -46,6 +46,11 @@ app.get("/listings", async (req, res) => {
   res.render("listings/index.ejs", { listings });
 });
 
+app.get("/listings/new", (req, res) => {
+  // Render the form to create a new listing
+  res.render("listings/new.ejs");
+});
+
 // Show route - Display details of a single listing
 app.get("/listings/:id", async (req, res) => {
   // Extract the listing ID from the URL
@@ -58,6 +63,22 @@ app.get("/listings/:id", async (req, res) => {
   res.render("listings/show.ejs", { listing });
 });
 
+app.post("/listings", async (req, res) => {
+  // Get listing data from the form
+  let listing = req.body.listing;
+
+  // Display data in terminal
+  console.log(listing);
+
+  // Create a new listing
+  const newListing = new Listing(listing);
+
+  // Save data in MongoDB
+  await newListing.save();
+
+  // Redirect to listings page
+  res.redirect("/listings");
+});
 // Home route - Handle GET requests on the home page
 app.get("/", (req, res) => {
   res.send("Welcome to StayNest");
