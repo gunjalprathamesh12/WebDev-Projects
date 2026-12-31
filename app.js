@@ -13,6 +13,8 @@ const mongoose = require("mongoose");
 // Create an Express application
 const app = express();
 
+const ejsMate = require("ejs-mate");
+
 const methodOverride = require("method-override");
 
 // Define the port number for the server
@@ -31,11 +33,13 @@ async function main() {
 main().catch((error) => console.error(error));
 
 // Set EJS as the template engine
-app.set("view engine", "ejs");
 
 // Set the path of the views folder
 app.set("views", path.join(__dirname, "views"));
 app.use(methodOverride("_method"));
+app.engine("ejs", ejsMate);
+app.set("view engine", "ejs");
+app.use(express.static(path.join(__dirname, "/public")));
 
 // Parse form data from incoming requests
 app.use(express.urlencoded({ extended: true }));
