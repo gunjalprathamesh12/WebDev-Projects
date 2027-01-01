@@ -1,20 +1,40 @@
-<% layout("/layouts/boilerplate.ejs")%>
+<% layout("/layouts/boilerplate.ejs") %>
+
 <body>
     <h2>ALL listings</h2>
-    <form method="GET" action="/listings/new">
-        <button type="submit" name="sort" value="asc">Add new listing 
 
-        </button>
+    <% for(let listing of listings) { %>
 
-    </form>
+    <section class="card" style="max-width: 320px">
 
-    
-<ul>
-    <% for(listing of listings){%>
-    <li>
-        <a href="/listings/<%=listing._id%>"><%=listing.title%></a>
-    </li>
-<%}%>
-</ul>
-    
+        <img
+            src="<%= listing.image.url %>"
+            class="card-img-top"
+            alt="<%= listing.title %>"
+            style="width: 100%; height: 200px; object-fit: cover;"
+        >
+
+        <div class="card-body" style="width:20rem">
+
+            <h4 class="card-title">
+                <%= listing.title %>
+            </h4>
+
+            <p class="card-text">
+                <%= listing.description %>
+                <br>
+                &#8377;<%= listing.price.toLocaleString("en-IN") %>
+            </p>
+
+            <a href="/listings/<%= listing._id %>"
+               class="btn btn-primary">
+                View Listing
+            </a>
+
+        </div>
+
+    </section>
+
+    <% } %>
+
 </body>
