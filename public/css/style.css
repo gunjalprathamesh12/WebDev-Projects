@@ -1,45 +1,67 @@
-  /* body {
-    background-color: pink;
-  } */
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
 
-  .navbar {
-    height: 5rem;
-  }
 
-  .fa-compass {
-    color: #fe424d;
-    font-size: 2rem;
-  }
+.navbar {
+  height: 5rem;
+}
 
-  .nav-link {
-    color: #ffffff !important;
-  }
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
+}
 
-  .f-info-links a {
-    text-decoration: none;
-  }
-  .f-info-links a:hover {
-    text-decoration: underline;
-  }
-  .f-info-socials {
-    width: 100%;
-    font-size: 1.3rem;
-  }
+.nav-link {
+  color: #ffffff !important;
+}
 
-  .f-info-socials i {
-    margin-left: 1rem;
-  }
+.f-info-links a {
+  text-decoration: none;
+}
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+.f-info-socials {
+  width: 100%;
+  font-size: 1.3rem;
+}
 
-  .f-info-links {
-    width: 100%;
-  }
-  .f-info {
-    height: 5rem;
-    display: flex;
-    background-color: #ebebeb;
-    color: black;
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
-    align-items: space-evenly;
-  }
+.f-info-socials i {
+  margin-left: 1rem;
+}
+
+.f-info-links {
+  width: 100%;
+}
+.f-info {
+  height: 5rem;
+  display: flex;
+  background-color: #ebebeb;
+  color: black;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  align-items: space-evenly;
+}
+
+/* cards */
+
+.card {
+  width: 18rem;
+  margin: 1rem;
+}
+
+.card-img-top {
+  border-radius: 1rem;
+  width: 100% !important;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card-body p {
+  font-weight: 400;
+}

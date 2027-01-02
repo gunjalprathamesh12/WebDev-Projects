@@ -3,38 +3,47 @@
 <body>
     <h2>ALL listings</h2>
 
-    <% for(let listing of listings) { %>
+    <!-- Responsive Grid -->
+    <div class="row row-cols-3   row-cols-md-2 row-cols-lg-3 g-4">
 
-    <section class="card" style="max-width: 320px">
+        <% for(let listing of listings) { %>
 
-        <img
-            src="<%= listing.image.url %>"
-            class="card-img-top"
-            alt="<%= listing.title %>"
-            style="width: 100%; height: 200px; object-fit: cover;"
-        >
+        <div class="col">
 
-        <div class="card-body" style="width:20rem">
+            <section class="card h-100">
 
-            <h4 class="card-title">
-                <%= listing.title %>
-            </h4>
+                <img
+                    src="<%= listing.image.url %>"
+                    class="card-img-top"
+                    alt="<%= listing.title %>"
+                    style="width: 100%; height: 20rem; object-fit: cover;"
+                >
 
-            <p class="card-text">
-                <%= listing.description %>
-                <br>
-                &#8377;<%= listing.price.toLocaleString("en-IN") %>
-            </p>
+                <div class="card-body">
 
-            <a href="/listings/<%= listing._id %>"
-               class="btn btn-primary">
-                View Listing
-            </a>
+                  <b>  <h4 class="card-title">
+                        <%= listing.title %>
+                    </h4></b>
+
+                    <p class="card-text">
+                        <%= listing.description %>
+                        <br>
+                        &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                    </p>
+
+                    <a href="/listings/<%= listing._id %>"
+                       class="btn btn-primary">
+                        View Listing
+                    </a>
+
+                </div>
+
+            </section>
 
         </div>
 
-    </section>
+        <% } %>
 
-    <% } %>
+    </div>
 
 </body>
